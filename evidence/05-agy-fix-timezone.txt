@@ -1,0 +1,7 @@
+Created [datetime.ts](file:///Users/berfin/event-rsvp-week9/event-rsvp/src/datetime.ts) and updated [EventForm.tsx](file:///Users/berfin/event-rsvp-week9/event-rsvp/src/components/EventForm.tsx):
+
+- Added `toLocalInputValue(iso: string): string` in [datetime.ts](file:///Users/berfin/event-rsvp-week9/event-rsvp/src/datetime.ts#L2-L9), using `getTimezoneOffset()` to shift the timestamp into local time and return a `YYYY-MM-DDTHH:mm` string (or `''` if invalid).
+- Updated initial `form.dateTime` in [EventForm.tsx](file:///Users/berfin/event-rsvp-week9/event-rsvp/src/components/EventForm.tsx#L17) to use `toLocalInputValue(event.dateTime)` instead of slicing the UTC ISO string.
+- Updated `handleSubmit` in [EventForm.tsx](file:///Users/berfin/event-rsvp-week9/event-rsvp/src/components/EventForm.tsx#L37) to send `''` when `form.dateTime` is empty instead of calling `new Date(form.dateTime).toISOString()`.
+
+No commands or tests were run per your instruction.

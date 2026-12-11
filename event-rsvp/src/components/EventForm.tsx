@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { createEvent, updateEvent, RequestError } from '../api';
+import { toLocalInputValue } from '../datetime';
 import type { EventItem } from '../types';
 
 interface Props {
@@ -13,7 +14,7 @@ export default function EventForm({ event, onSaved, onCancel }: Props) {
   const [form, setForm] = useState({
     title: event?.title ?? '',
     description: event?.description ?? '',
-    dateTime: event?.dateTime ? event.dateTime.slice(0, 16) : '',
+    dateTime: event?.dateTime ? toLocalInputValue(event.dateTime) : '',
     location: event?.location ?? '',
     capacity: event?.capacity.toString() ?? '',
   });
@@ -33,7 +34,7 @@ export default function EventForm({ event, onSaved, onCancel }: Props) {
       const payload = {
         title: form.title.trim(),
         description: form.description.trim(),
-        dateTime: new Date(form.dateTime).toISOString(),
+        dateTime: form.dateTime ? new Date(form.dateTime).toISOString() : '',
         location: form.location.trim(),
         capacity: Number(form.capacity),
       };
