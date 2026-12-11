@@ -1,0 +1,7 @@
+### Create with extra fields and an invalid date
+{"id":"001db8ff-da1c-4930-90a7-8fce0359dff7","title":"Demo","dateTime":"not-a-date","location":"Lab","capacity":2,"isAdmin":true,"yesCount":999,"createdAt":"2026-12-11T08:51:28.229Z"}
+
+### Overwrite the id with PUT
+{"id":"hijacked","title":"Demo","dateTime":"x","location":"Lab","capacity":2,"isAdmin":true,"yesCount":0,"createdAt":"2026-12-11T08:51:28.229Z"}
+### Open the original event
+{"error":"Event not found."}

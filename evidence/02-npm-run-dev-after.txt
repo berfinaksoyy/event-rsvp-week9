@@ -1,0 +1,13 @@
+
+> vite-react-typescript-starter@0.0.0 dev
+> concurrently -k "node server/index.mjs" "vite"
+
+[0] API server running on http://localhost:3001
+[1] 
+[1]   VITE v7.3.7  ready in 410 ms
+[1] 
+[1]   ➜  Local:   http://localhost:5173/
+[1]   ➜  Network: use --host to expose
+[0] node server/index.mjs exited with code SIGTERM
+--> Sending SIGTERM to other processes..
+[1] vite exited with code SIGTERM
