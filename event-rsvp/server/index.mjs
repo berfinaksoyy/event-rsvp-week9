@@ -34,8 +34,7 @@ app.post('/api/events', (req, res) => {
   const events = readEvents();
   const event = {
     id: crypto.randomUUID(),
-    ...req.body,
-    capacity: Math.floor(req.body.capacity),
+    ...pickEventFields(req.body),
     createdAt: new Date().toISOString(),
   };
   events.push(event);
@@ -54,13 +53,14 @@ app.put('/api/events/:id', (req, res) => {
   const rsvps = readRsvps();
   const counts = rsvpCounts(rsvps);
   const yesCount = counts[event.id]?.yes ?? 0;
-  if (Number(req.body.capacity) < yesCount) {
+  const fieldsData = pickEventFields(req.body);
+  if (fieldsData.capacity < yesCount) {
     return fail(res, 400, 'Capacity cannot be less than the current number of yes RSVPs.', {
       capacity: `Capacity cannot be lower than the current yes count (${yesCount}).`,
     });
   }
 
-  Object.assign(event, { ...req.body, capacity: Math.floor(req.body.capacity) });
+  Object.assign(event, fieldsData);
   writeEvents(events);
   ok(res, { ...event, yesCount });
 });
@@ -117,6 +117,17 @@ app.post('/api/events/:id/rsvps', (req, res) => {
 });
 
 // ---- Helpers ----
+
+function pickEventFields(body) {
+  const { title, description, dateTime, location, capacity } = body ?? {};
+  return {
+    title: String(title).trim(),
+    description: String(description ?? '').trim(),
+    dateTime: String(dateTime).trim(),
+    location: String(location).trim(),
+    capacity: Math.floor(Number(capacity)),
+  };
+}
 
 function rsvpCounts(rsvps) {
   return rsvps.reduce((acc, r) => {

@@ -5,7 +5,11 @@ export function validateEvent(body) {
   const { title, description, dateTime, location, capacity } = body ?? {};
 
   if (!title || !String(title).trim()) fields.title = 'Title is required.';
-  if (!dateTime) fields.dateTime = 'Date and time are required.';
+  if (!dateTime || !String(dateTime).trim()) {
+    fields.dateTime = 'Date and time are required.';
+  } else if (Number.isNaN(Date.parse(dateTime))) {
+    fields.dateTime = 'Please enter a valid date and time.';
+  }
   if (!location || !String(location).trim()) fields.location = 'Location is required.';
   if (capacity === undefined || capacity === null || capacity === '' || Number.isNaN(Number(capacity))) {
     fields.capacity = 'Capacity is required and must be a number.';

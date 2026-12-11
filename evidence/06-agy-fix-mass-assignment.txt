@@ -1,0 +1,6 @@
+Updated both files as requested:
+
+- [server/index.mjs](file:///Users/berfin/event-rsvp-week9/event-rsvp/server/index.mjs): Added `pickEventFields` ([server/index.mjs](file:///Users/berfin/event-rsvp-week9/event-rsvp/server/index.mjs#L121-L130)) to construct event fields solely from `title`, `description`, `dateTime`, `location` (trimmed strings), and `capacity` (`Math.floor(Number(capacity))`), and updated `POST /api/events` ([server/index.mjs](file:///Users/berfin/event-rsvp-week9/event-rsvp/server/index.mjs#L31-L43)) and `PUT /api/events/:id` ([server/index.mjs](file:///Users/berfin/event-rsvp-week9/event-rsvp/server/index.mjs#L45-L66)) to use it instead of spreading `...req.body`, preventing extra fields or `id`/`createdAt`/`yesCount` overrides.
+- [server/validate.mjs](file:///Users/berfin/event-rsvp-week9/event-rsvp/server/validate.mjs): Updated `validateEvent` ([server/validate.mjs](file:///Users/berfin/event-rsvp-week9/event-rsvp/server/validate.mjs#L8-L12)) to reject `dateTime` when `Number.isNaN(Date.parse(dateTime))` with `'Please enter a valid date and time.'` (and require a non-empty `dateTime`).
+
+No commands or tests were executed.
