@@ -1,0 +1,8 @@
+### Create with extra fields and an invalid date
+{"error":"Please fix the highlighted fields.","fields":{"dateTime":"Please enter a valid date and time."}}
+### Create with extra fields and a valid date
+{"id":"c969db9c-5536-4053-8f57-b674e3a6c875","title":"Demo","description":"","dateTime":"2026-12-20T16:00:00.000Z","location":"Lab","capacity":2,"createdAt":"2026-12-11T08:53:14.765Z"}
+### Try to overwrite the id with PUT
+{"id":"c969db9c-5536-4053-8f57-b674e3a6c875","title":"Demo","description":"","dateTime":"2026-12-20T16:00:00.000Z","location":"Lab","capacity":2,"createdAt":"2026-12-11T08:53:14.765Z","yesCount":0}
+### Open the original event
+{"id":"c969db9c-5536-4053-8f57-b674e3a6c875","title":"Demo","description":"","dateTime":"2026-12-20T16:00:00.000Z","location":"Lab","capacity":2,"createdAt":"2026-12-11T08:53:14.765Z","yesCount":0,"rsvps":[]}
